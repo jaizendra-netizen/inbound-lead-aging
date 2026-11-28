@@ -1,0 +1,10 @@
+{
+  "name": "inboundleadaging",
+  "description": "Elixir library and Mix task: bucket untouched inbound leads by age and list the oldest, MIT",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>inboundleadaging | OneGTMLab</title>
+<meta name="description" content="Elixir library and Mix task: bucket untouched inbound leads by age and list the oldest, MIT">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1 dir="auto">inbound_lead_aging</h1>
+<p dir="auto">An Elixir library and Mix task that buckets untouched <a href="https://www.onegtmlab.dev/glossary/inbound-lead">inbound leads</a> by age (under 1 hour,<br>
+1 to 4 hours, 4 to 24 hours, 1 to 3 days, over 3 days) and lists the five oldest, so the leads going cold get worked first.<br>
+Leads that already have a first touch are counted and left out. Offline, no dependencies.<br>
+Built by <a href="https://www.onegtmlab.dev/glossary/inbound-lead">OneGTMLab</a> (GTM engineering for B2B teams).</p>
+<div class="highlight highlight-source-elixir" dir="auto"><pre class="notranslate"><span class="pl-kos">{</span><span class="pl-pds">:inbound_lead_aging</span><span class="pl-kos">,</span> <span class="pl-s">"~&gt; 1.0"</span><span class="pl-kos">}</span></pre></div>
+<div class="highlight highlight-source-csv" dir="auto"><pre class="notranslate"><span class="pl-en">lead</span><span class="pl-k">,</span><span class="pl-en">created_at</span><span class="pl-k">,</span><span class="pl-en">first_touch_at</span>
+<span class="pl-s">a</span><span class="pl-k">,</span><span class="pl-s">2026-11-28T11:30:00Z</span><span class="pl-k">,</span>
+<span class="pl-s">b</span><span class="pl-k">,</span><span class="pl-s">2026-11-28T09:00:00Z</span><span class="pl-k">,</span>
+<span class="pl-s">f</span><span class="pl-k">,</span><span class="pl-s">2026-11-28T10:00:00Z</span><span class="pl-k">,</span><span class="pl-s">2026-11-28T10:05:00Z</span></pre></div>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">mix inbound.lead_aging leads.csv --now 2026-11-28T12:00:00Z
+<span class="pl-c"><span class="pl-c">#</span> under 1 hour   1</span>
+<span class="pl-c"><span class="pl-c">#</span> 1 to 4 hours   1</span>
+<span class="pl-c"><span class="pl-c">#</span> 4 to 24 hours  0</span>
+<span class="pl-c"><span class="pl-c">#</span> 1 to 3 days    0</span>
+<span class="pl-c"><span class="pl-c">#</span> over 3 days    0</span>
+<span class="pl-c"><span class="pl-c">#</span> oldest untouched: b (3h 0m), a (0h 30m)</span>
+<span class="pl-c"><span class="pl-c">#</span> already touched: 1</span></pre></div>
+<p dir="auto">Timestamps are RFC 3339; the CSV reader does not handle quoted commas. See the<br>
+<a href="https://www.onegtmlab.dev/glossary/inbound-lead">inbound lead glossary entry</a>.</p>
+<h2 dir="auto">Test</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">mix <span class="pl-c1">test</span></pre></div>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/inbound-lead-aging">github.com/jaizendra-netizen/inbound-lead-aging</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>
